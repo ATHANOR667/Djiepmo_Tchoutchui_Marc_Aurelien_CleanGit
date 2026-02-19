@@ -1,0 +1,23 @@
+name: Generate Build Info
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Créer build_info.txt
+        run: date > build_info.txt
+
+      - name: Upload Build Info Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-info-file
+          path: build_info.txt
